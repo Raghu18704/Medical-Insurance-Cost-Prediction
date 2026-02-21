@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Insurance Cost Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="background"></div>
+
+<div class="container">
+    <h1>Insurance Cost Predictor</h1>
+
+    <form action="/predict" method="POST">
+        <input type="number" name="age" placeholder="Age" required>
+        <input type="number" step="0.1" name="bmi" placeholder="BMI" required>
+        
+        <select name="smoker" required>
+            <option value="" disabled selected>Smoker?</option>
+            <option value="1">Yes</option>
+            <option value="0">No</option>
+        </select>
+
+        <input type="number" name="children" placeholder="Children" required>
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction_text %}
+        <div class="result">
+            {{ prediction_text }}
+        </div>
+    {% endif %}
+</div>
+
+<script>
+document.addEventListener("mousemove", function(e) {
+    const bubbles = document.querySelectorAll(".bubble");
+    bubbles.forEach((bubble, index) => {
+        let speed = (index + 1) * 0.01;
+        bubble.style.transform = `translate(${e.clientX * speed}px, ${e.clientY * speed}px)`;
+    });
+});
+</script>
+
+</body>
+</html>
